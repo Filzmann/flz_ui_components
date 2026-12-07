@@ -1,6 +1,6 @@
 === FLZ UI Components ===
 Contributors: filzmann
-Tags: ui, components, forms, accessibility, developer-tools, infrastructure
+Tags: ui, components, forms, accessibility, developer-tools
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
@@ -8,7 +8,7 @@ Stable tag: 0.2.1-rc.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Shared, accessible UI components (form fields, buttons, notices) with versioned assets for FLZ plugins. Infrastructure component — not intended for end users alone.
+Shared accessible UI components (form fields, buttons, notices) with versioned assets for WordPress plugins. FLZ infrastructure component.
 
 == Description ==
 
