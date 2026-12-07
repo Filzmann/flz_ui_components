@@ -53,7 +53,7 @@ jobs:
           CANDIDATE_REF: ${{ github.head_ref || github.ref_name }}
         run: |
           for repository in \
-            flz_wpdb_objects \
+            flz_db_objects \
             flz_elternsprechtag \
             flz_probeunterricht \
             flz_ags; do
@@ -63,12 +63,12 @@ jobs:
               echo "$repository=main" >> "$GITHUB_OUTPUT"
             fi
           done
-      - name: flz_wpdb_objects auschecken
+      - name: flz_db_objects auschecken
         uses: actions/checkout@v7
         with:
-          repository: Filzmann/flz_wpdb_objects
-          ref: ${{ steps.related-refs.outputs.flz_wpdb_objects }}
-          path: flz_wpdb_objects
+          repository: Filzmann/flz_db_objects
+          ref: ${{ steps.related-refs.outputs.flz_db_objects }}
+          path: flz_db_objects
       - name: flz_elternsprechtag auschecken
         uses: actions/checkout@v7
         with:
@@ -95,7 +95,7 @@ jobs:
           tools: composer:v2
       - name: Gesperrte Entwicklungsabhängigkeiten installieren
         run: |
-          for repository in flz_ui_components flz_wpdb_objects flz_elternsprechtag flz_probeunterricht flz_ags; do
+          for repository in flz_ui_components flz_db_objects flz_elternsprechtag flz_probeunterricht flz_ags; do
             composer install --working-dir="$repository" --no-interaction --no-progress --prefer-dist
           done
       - name: Verbrauchertests
