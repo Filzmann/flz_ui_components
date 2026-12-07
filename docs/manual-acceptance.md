@@ -12,7 +12,7 @@ genau ein Ergebnis markieren und Abweichungen begründen.
 | Umgebung / WordPress / PHP | DDEV `tagore-local`, WordPress 7.1.3, PHP 8.3, MariaDB 10.11 |
 | Browser / Version / Viewport / Zoom | Google Chrome Headless 155.0.8059.84; 320, 700 und 1280 px Breite; 100 % |
 | Plugin-Version / vollständiger Git-Commit | 0.2.1-rc.1 / `7b9c06b9b26024455da1527efe028ece1a6c4a17` |
-| Artefaktname / SHA-256 | `flz_ui_components-0.2.1-rc.1.zip` / `e7dea63d25261e972698f2a60d9a76fbf5629fc56bb5a6bed17b85786ae1e977` |
+| Artefaktname / SHA-256 | `flz-ui-components-0.2.1-rc.1.zip` / `e7dea63d25261e972698f2a60d9a76fbf5629fc56bb5a6bed17b85786ae1e977` |
 
 ## Automatisierte Nachweise
 
@@ -52,7 +52,7 @@ genau ein Ergebnis markieren und Abweichungen begründen.
 ### Technischer ZIP-Teilnachweis vom 22. August 2026
 
 - Umgebung: DDEV, WordPress 7.1, PHP 8.3, MariaDB 10.11.
-- Exaktes Artefakt: `flz_ui_components-0.2.0.zip`, Commit
+- Exaktes Artefakt: `flz-ui-components-0.2.0.zip`, Commit
   `b68ddee9ec65b46e6b6196b5d9792a7116f60766`, SHA-256
   `eef019e280204256f7c453d961328de83942f6469850e30a2009b8c4a0649a65`.
 - Reproduzierbarkeit, Archivvertrag und installierter Dateibaum sowie

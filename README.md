@@ -11,7 +11,7 @@ Tastatur, Screenreader, Responsive-Verhalten und Verbraucher ab.
 Ein sauberer Commit wird reproduzierbar paketiert mit:
 
 ```bash
-./scripts/build-release /tmp/flz_ui_components-release
+./scripts/build-release /tmp/flz-ui-components-release
 ```
 
 ## Neu in 0.2.0
