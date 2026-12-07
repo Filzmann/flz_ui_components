@@ -3,7 +3,10 @@
  * Plugin Name: FLZ UI Components
  * Description: Gemeinsame UI-Komponenten, Formularfelder und Validierung für WordPress-Plugins.
  * Version: 0.2.1-rc.3
- * Author: Tagore-Gymnasium / Simon
+ * Author: Filzmann
+ * License: GPLv2 or later
+ * Requires at least: 6.5
+ * Requires PHP: 8.1
  * Text Domain: flz-ui-components
  */
 
