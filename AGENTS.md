@@ -10,6 +10,20 @@ Blockverträge. Es enthält keine Fachlogik, Persistenz oder
 Berechtigungsentscheidung. Öffentliche Änderungen brauchen Versionierung,
 Rückwärtskompatibilität und Verbraucherprüfung.
 
+Dual-Use/Vendoring (beschlossen 2026-12-07): Dieses Plugin wird nicht als
+Standalone-Plugin ins wordpress.org-Verzeichnis eingereicht (Libraries werden
+abgelehnt). Stattdessen werden die Runtime-Dateien (Hauptfile, `includes/`,
+`assets/`, LICENSE) per `scripts/sync-vendored-libs` als Kopie in die
+`lib/`-Verzeichnisse der Fachplugins gepackt. Das Hauptfile ist daher
+doppel-include-sicher: Konstanten sind `defined()`-guarded, Class-/Function-
+Requires guarded, Funktionsdeklarationen in einem `function_exists`-Block,
+`FLZ_UI_COMPONENTS_URL` wird aus `plugin_dir_url(__FILE__)` abgeleitet (statt
+`plugins_url()` mit hartkodiertem Verzeichnis), und die Demo-Admin-Seite
+registriert nur ohne `FLZ_UI_COMPONENTS_EMBEDDED`. Tests:
+`tests/embedded-contract-smoke.php`, `tests/standalone-hooks-smoke.php`,
+`tests/double-include-smoke.php`. Nach Änderungen hier immer
+`scripts/sync-vendored-libs` ausführen (Drift-Check in `scripts/check-fast`).
+
 - Eingaben am Rand validieren und Ausgaben im exakten Kontext spät escapen.
 - Frei übergebbare HTML-Attribute auf einen dokumentierten Vertrag begrenzen.
 - Assets nur bei tatsächlichem Bedarf enqueuen; Inline-Handler klein halten und

@@ -12,22 +12,36 @@
 
 defined('ABSPATH') || exit;
 
-define('FLZ_UI_COMPONENTS_VERSION', '0.2.1-rc.3');
-define('FLZ_UI_COMPONENTS_FILE', __FILE__);
-define('FLZ_UI_COMPONENTS_DIR', plugin_dir_path(__FILE__));
-define('FLZ_UI_COMPONENTS_URL', plugins_url('flz_ui_components/'));
+// Dual-Use: Als vendored Kopie in einem Fachplugin sind die Konstanten bereits
+// durch den Loader gesetzt; das Sentinel verhindert Redefine-Warnungen.
+defined('FLZ_UI_COMPONENTS_VERSION') || define('FLZ_UI_COMPONENTS_VERSION', '0.2.1-rc.3');
+defined('FLZ_UI_COMPONENTS_FILE') || define('FLZ_UI_COMPONENTS_FILE', __FILE__);
+defined('FLZ_UI_COMPONENTS_DIR') || define('FLZ_UI_COMPONENTS_DIR', plugin_dir_path(__FILE__));
+// plugin_dir_url statt plugins_url: identisch im Standalone-Plugin, aber auch
+// korrekt, wenn die Bibliothek als vendored Kopie tiefer im Fachplugin liegt.
+defined('FLZ_UI_COMPONENTS_URL') || define('FLZ_UI_COMPONENTS_URL', plugin_dir_url(__FILE__));
 
-require_once FLZ_UI_COMPONENTS_DIR . 'includes/class-flz-ui-components-validation-result.php';
-require_once FLZ_UI_COMPONENTS_DIR . 'includes/class-flz-ui-components-validator.php';
-require_once FLZ_UI_COMPONENTS_DIR . 'includes/class-flz-ui-components-renderer.php';
-require_once FLZ_UI_COMPONENTS_DIR . 'includes/shortcode-blocks.php';
-require_once FLZ_UI_COMPONENTS_DIR . 'includes/admin-demo.php';
+// Class-/Function-Requires sind guarded: Wird die Bibliothek zweimal über
+// verschiedene Pfade geladen (Standalone-Plugin plus vendored Kopie in einem
+// Fachplugin), deklariert nur die zuerst geladene Kopie Klassen und Funktionen.
+class_exists( 'Flz_Ui_Components_Validation_Result' ) || require_once __DIR__ . '/includes/class-flz-ui-components-validation-result.php';
+class_exists( 'Flz_Ui_Components_Validator' ) || require_once __DIR__ . '/includes/class-flz-ui-components-validator.php';
+class_exists( 'Flz_Ui_Components_Renderer' ) || require_once __DIR__ . '/includes/class-flz-ui-components-renderer.php';
+function_exists( 'flz_ui_register_shortcode_block' ) || require_once __DIR__ . '/includes/shortcode-blocks.php';
+function_exists( 'flz_ui_components_register_admin_demo_page' ) || require_once __DIR__ . '/includes/admin-demo.php';
 
 add_action('wp_enqueue_scripts', 'flz_ui_components_register_assets', 5);
 add_action('admin_enqueue_scripts', 'flz_ui_components_register_assets', 5);
-add_action('admin_menu', 'flz_ui_components_register_admin_demo_page');
+// Die Demo-Admin-Seite gibt es nur im Standalone-Plugin, nicht als vendored Kopie.
+if (!defined('FLZ_UI_COMPONENTS_EMBEDDED')) {
+    add_action('admin_menu', 'flz_ui_components_register_admin_demo_page');
+}
 add_filter('block_categories_all', 'flz_ui_components_register_block_category');
 add_filter('block_categories', 'flz_ui_components_register_block_category');
+
+// Funktionsdeklarationen sind gegen Doppel-Include über verschiedene Pfade
+// gewrappt: Nur die zuerst geladene Kopie deklariert die Funktionen.
+if (!function_exists('flz_ui')) {
 
 /**
  * Registriert die gemeinsamen UI-Assets, ohne sie global zu laden.
@@ -224,3 +238,5 @@ function flz_ui_format_time($value, string $fallback = ''): string
 
     return gmdate('H:i', $timestamp);
 }
+
+} // end function_exists('flz_ui')

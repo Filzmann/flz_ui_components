@@ -17,6 +17,11 @@ function plugin_dir_path(string $file): string
     return dirname($file) . '/';
 }
 
+function plugin_dir_url(string $file): string
+{
+    return 'https://example.test/plugins/' . basename(dirname($file)) . '/';
+}
+
 function plugins_url(string $path = ''): string
 {
     return 'https://example.test/plugins/' . ltrim($path, '/');

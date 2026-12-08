@@ -6,6 +6,15 @@ ergänzt.
 
 ## Unreleased
 
+- Dual-Use/Vendoring: Konstanten `defined()`-guarded, Class-/Function-Requires
+  guarded, Funktionsdeklarationen in einem `function_exists`-Block;
+  `FLZ_UI_COMPONENTS_URL` wird aus `plugin_dir_url(__FILE__)` abgeleitet (statt
+  `plugins_url()` mit hartkodiertem Verzeichnis); Demo-Admin-Seite registriert nur
+  ohne `FLZ_UI_COMPONENTS_EMBEDDED`. Dadurch als vendored Kopie in Fachplugins
+  ladbar, ohne mit einer Standalone-Kopie zu kollidieren. Tests:
+  `tests/embedded-contract-smoke.php`, `tests/standalone-hooks-smoke.php`,
+  `tests/double-include-smoke.php`. Sync in Fachplugins via Workspace-Skript
+  `scripts/sync-vendored-libs`.
 ## 0.2.1-rc.3
 
 - `editable_row` unterstützt nun einen breiten WordPress-Editor in der
