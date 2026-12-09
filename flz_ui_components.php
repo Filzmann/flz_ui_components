@@ -2,7 +2,7 @@
 /**
  * Plugin Name: FLZ UI Components
  * Description: Gemeinsame UI-Komponenten, Formularfelder und Validierung für WordPress-Plugins.
- * Version: 0.2.1-rc.3
+ * Version: 0.2.1-rc.4
  * Author: Filzmann
  * License: GPLv2 or later
  * Requires at least: 6.5
@@ -14,7 +14,7 @@ defined('ABSPATH') || exit;
 
 // Dual-Use: Als vendored Kopie in einem Fachplugin sind die Konstanten bereits
 // durch den Loader gesetzt; das Sentinel verhindert Redefine-Warnungen.
-defined('FLZ_UI_COMPONENTS_VERSION') || define('FLZ_UI_COMPONENTS_VERSION', '0.2.1-rc.3');
+defined('FLZ_UI_COMPONENTS_VERSION') || define('FLZ_UI_COMPONENTS_VERSION', '0.2.1-rc.4');
 defined('FLZ_UI_COMPONENTS_FILE') || define('FLZ_UI_COMPONENTS_FILE', __FILE__);
 defined('FLZ_UI_COMPONENTS_DIR') || define('FLZ_UI_COMPONENTS_DIR', plugin_dir_path(__FILE__));
 // plugin_dir_url statt plugins_url: identisch im Standalone-Plugin, aber auch
@@ -126,7 +126,7 @@ function flz_ui_validate(array $input, array $schema): Flz_Ui_Components_Validat
  */
 function flz_ui_admin_orderby(array $allowed, string $default): string
 {
-    $orderby = isset($_GET['orderby']) ? sanitize_key(wp_unslash($_GET['orderby'])) : $default;
+    $orderby = isset($_GET['orderby']) ? sanitize_key(wp_unslash($_GET['orderby'])) : $default; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only GET-Sortierung; Schreibzugriffe erfordern Nonce.
 
     return in_array($orderby, $allowed, true) ? $orderby : $default;
 }
@@ -136,7 +136,7 @@ function flz_ui_admin_orderby(array $allowed, string $default): string
  */
 function flz_ui_admin_order(): string
 {
-    $order = isset($_GET['order']) ? strtolower(sanitize_key(wp_unslash($_GET['order']))) : 'asc';
+    $order = isset($_GET['order']) ? strtolower(sanitize_key(wp_unslash($_GET['order']))) : 'asc'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only GET-Sortierung; Schreibzugriffe erfordern Nonce.
 
     return 'desc' === $order ? 'desc' : 'asc';
 }
@@ -146,7 +146,7 @@ function flz_ui_admin_order(): string
  */
 function flz_ui_admin_filter_text(string $key): string
 {
-    return isset($_GET[$key]) ? sanitize_text_field(wp_unslash($_GET[$key])) : '';
+    return isset($_GET[$key]) ? sanitize_text_field(wp_unslash($_GET[$key])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only GET-Textfilter; Schreibzugriffe erfordern Nonce.
 }
 
 /**

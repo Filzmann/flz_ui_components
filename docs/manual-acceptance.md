@@ -84,7 +84,7 @@ genau ein Ergebnis markieren und Abweichungen begründen.
 ## Plugin Check (PCP) — 2026-12-07 (nach Rename flz_wpdb_objects → flz_db_objects erneut gelaufen)
 
 Offizieller Plugin Check (https://wordpress.org/plugins/plugin-check/) in DDEV (WP 7.1)
-gegen das verifizierte Release-ZIP `build/pub-ready-20261207/flz_ui_components/second/flz_ui_components-0.2.1-rc.3.zip`
+gegen das verifizierte Release-ZIP `build/pub-ready-20261207/flz_ui_components/second/flz_ui_components-0.2.1-rc.4.zip`
 ausgeführt: `ddev wp plugin check flz_ui_components --format=json`. Ergebnis: **0 ERROR(s)**.
 Verbleibende WARNINGs (advisory, bewusst akzeptiert): DirectDB/DirectQuery (gebundene
 $wpdb-Nutzung), NonceVerification.Recommended (GET-Lesezugriffe), textdomain_mismatch

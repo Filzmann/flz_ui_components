@@ -15,6 +15,10 @@ ergänzt.
   `tests/embedded-contract-smoke.php`, `tests/standalone-hooks-smoke.php`,
   `tests/double-include-smoke.php`. Sync in Fachplugins via Workspace-Skript
   `scripts/sync-vendored-libs`.
+## 0.2.1-rc.4 (2026-12-09)
+
+- - PCP-Härtung für den wordpress.org-Scan: Nonce-Hinweise der read-only GET-Helfer (`flz_ui_admin_orderby`, `flz_ui_admin_order`, `flz_ui_admin_filter_text`) per dokumentiertem `phpcs:ignore` unterdrückt; Schreibzugriffe bleiben nonce-geschützt.
+
 ## 0.2.1-rc.3
 
 - `editable_row` unterstützt nun einen breiten WordPress-Editor in der

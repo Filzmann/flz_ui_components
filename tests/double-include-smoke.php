@@ -33,8 +33,8 @@ require $main; // Kopie B (simulierter zweiter Pfad)
 
 $failures = array();
 
-if ( '0.2.1-rc.3' !== FLZ_UI_COMPONENTS_VERSION ) {
-    $failures[] = 'FLZ_UI_COMPONENTS_VERSION ist nach Doppel-Include nicht 0.2.1-rc.3.';
+if ( '0.2.1-rc.4' !== FLZ_UI_COMPONENTS_VERSION ) {
+    $failures[] = 'FLZ_UI_COMPONENTS_VERSION ist nach Doppel-Include nicht 0.2.1-rc.4.';
 }
 if ( ! class_exists( 'Flz_Ui_Components_Renderer' ) || ! class_exists( 'Flz_Ui_Components_Validator' ) ) {
     $failures[] = 'Klassen fehlen nach Doppel-Include.';

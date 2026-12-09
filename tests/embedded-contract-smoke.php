@@ -45,7 +45,7 @@ function plugins_url( string $path = '' ): string
 }
 
 // Sentinel: Eine andere Kopie (Standalone-Plugin oder anderes Fachplugin) war zuerst.
-define( 'FLZ_UI_COMPONENTS_VERSION', '0.2.1-rc.3' );
+define( 'FLZ_UI_COMPONENTS_VERSION', '0.2.1-rc.4' );
 // Embedded-Modus: die Demo-Admin-Seite darf nicht registriert werden.
 define( 'FLZ_UI_COMPONENTS_EMBEDDED', true );
 
@@ -61,7 +61,7 @@ restore_error_handler();
 $hooks = $GLOBALS['flz_ui_test_hooks'];
 $failures = array();
 
-if ( '0.2.1-rc.3' !== FLZ_UI_COMPONENTS_VERSION ) {
+if ( '0.2.1-rc.4' !== FLZ_UI_COMPONENTS_VERSION ) {
     $failures[] = 'FLZ_UI_COMPONENTS_VERSION wurde ueberschrieben.';
 }
 if ( isset( $hooks['admin_menu'] ) ) {
