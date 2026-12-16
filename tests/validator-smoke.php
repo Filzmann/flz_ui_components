@@ -1,6 +1,6 @@
 <?php
 /**
- * Minimaler Smoke-Test für flz_ui_components ohne WordPress-Bootstrap.
+ * Minimaler Smoke-Test für flzlib_ui_components ohne WordPress-Bootstrap.
  */
 
 if (!defined('ABSPATH')) {
@@ -56,7 +56,7 @@ if (!function_exists('esc_url_raw')) {
 require_once __DIR__ . '/../includes/class-flz-ui-components-validation-result.php';
 require_once __DIR__ . '/../includes/class-flz-ui-components-validator.php';
 
-function flz_ui_components_assert($condition, string $message): void
+function flzlib_ui_components_assert($condition, string $message): void
 {
     if (!$condition) {
         fwrite(STDERR, $message . PHP_EOL);
@@ -106,7 +106,7 @@ $schema = array(
     ),
 );
 
-$validator = new Flz_Ui_Components_Validator();
+$validator = new Flzlib_Ui_Components_Validator();
 
 $valid = $validator->validate(
     array(
@@ -121,8 +121,8 @@ $valid = $validator->validate(
     $schema
 );
 
-flz_ui_components_assert($valid->is_valid(), 'Gültige Eingabe wurde abgelehnt: ' . $valid->first_error());
-flz_ui_components_assert('ada@example.org' === $valid->value('email'), 'E-Mail wurde nicht korrekt übernommen.');
+flzlib_ui_components_assert($valid->is_valid(), 'Gültige Eingabe wurde abgelehnt: ' . $valid->first_error());
+flzlib_ui_components_assert('ada@example.org' === $valid->value('email'), 'E-Mail wurde nicht korrekt übernommen.');
 
 $invalid = $validator->validate(
     array(
@@ -137,7 +137,7 @@ $invalid = $validator->validate(
     $schema
 );
 
-flz_ui_components_assert(!$invalid->is_valid(), 'Ungültige Eingabe wurde akzeptiert.');
-flz_ui_components_assert(count($invalid->errors()) >= 7, 'Nicht alle erwarteten Fehler wurden erkannt.');
+flzlib_ui_components_assert(!$invalid->is_valid(), 'Ungültige Eingabe wurde akzeptiert.');
+flzlib_ui_components_assert(count($invalid->errors()) >= 7, 'Nicht alle erwarteten Fehler wurden erkannt.');
 
-echo 'OK: flz_ui_components validator smoke test' . PHP_EOL;
+echo 'OK: flzlib_ui_components validator smoke test' . PHP_EOL;

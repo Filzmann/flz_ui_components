@@ -25,4 +25,4 @@ if ( ! str_contains( $source, '@example.test' ) || ! str_contains( $source, 'htt
 	throw new RuntimeException( 'Die UI-Demo verwendet keine klar reservierten Beispieldaten.' );
 }
 
-echo "OK: flz_ui_components demo data privacy smoke test\n";
+echo "OK: flzlib_ui_components demo data privacy smoke test\n";

@@ -17,7 +17,7 @@ Ein sauberer Commit wird reproduzierbar paketiert mit:
 ## Neu in 0.2.0
 
 - CSS und JavaScript werden global nur registriert und erst bei Verwendung
-  einer Komponente oder über `flz_ui_components_enqueue_assets()` geladen.
+  einer Komponente oder über `flzlib_ui_components_enqueue_assets()` geladen.
 - Bestätigungsdialoge verwenden `data-flz-ui-confirm` und einen delegierten
   JavaScript-Handler statt Inline-`onclick`; frei übergebene `on*`-Attribute
   werden nicht gerendert.
@@ -57,7 +57,7 @@ registrieren. Das Rendering läuft weiter über den Shortcode, der Editor bekomm
 aber einen auffindbaren Block mit optionalen Inspector-Feldern:
 
 ```php
-flz_ui_register_shortcode_block(
+flzlib_ui_register_shortcode_block(
     array(
         'name'        => 'flz/beispiel',
         'shortcode'   => 'flz_beispiel',
@@ -104,7 +104,7 @@ entfernbar bleiben.
 Für sortierbare Tabellenköpfe steht ein gemeinsamer Link-Renderer bereit:
 
 ```php
-echo flz_ui()->admin_table_sort_link(
+echo flzlib_ui()->admin_table_sort_link(
     array(
         'label'         => 'Name',
         'sort'          => 'name',
@@ -124,12 +124,12 @@ konsistentes Markup, Umschaltlogik und Escaping.
 Für die wiederkehrenden Query-Parameter stehen kleine Admin-Helper bereit:
 
 ```php
-$orderby = flz_ui_admin_orderby(array('name', 'created_at'), 'name');
-$order   = flz_ui_admin_order();
-$filter  = flz_ui_admin_filter_text('search');
+$orderby = flzlib_ui_admin_orderby(array('name', 'created_at'), 'name');
+$order   = flzlib_ui_admin_order();
+$filter  = flzlib_ui_admin_filter_text('search');
 ```
 
-`flz_ui_admin_compare()` kapselt den stabilen Vergleich für in PHP sortierte
+`flzlib_ui_admin_compare()` kapselt den stabilen Vergleich für in PHP sortierte
 Admin-Tabellen.
 
 Filterformulare in Tabellenköpfen nutzen die Klasse
@@ -146,7 +146,7 @@ seitliches Panel; auf schmalen Displays wird daraus ein Bottom-Sheet. Ohne
 JavaScript bleibt das Panel über den Anker-Link erreichbar.
 
 ```php
-echo flz_ui()->floating_action_panel(
+echo flzlib_ui()->floating_action_panel(
     array(
         'id'           => 'flz-demo-panel',
         'title'        => 'Anmeldung',
@@ -166,34 +166,34 @@ bereits sicher rendern und escapen.
 Sichtbare Datumswerte werden projektweit deutsch als `TT.MM.JJ` ausgegeben:
 
 ```php
-echo esc_html(flz_ui_format_date($mysql_date));
-echo esc_html(flz_ui_format_datetime($mysql_datetime));
-echo esc_html(flz_ui_format_time($mysql_time));
+echo esc_html(flzlib_ui_format_date($mysql_date));
+echo esc_html(flzlib_ui_format_datetime($mysql_datetime));
+echo esc_html(flzlib_ui_format_time($mysql_time));
 ```
 
 ## Buttons
 
 ```php
-echo flz_ui()->button_new(
+echo flzlib_ui()->button_new(
     array(
         'href'  => admin_url('admin.php?page=flz-ags&action=new'),
         'label' => 'Neue AG',
     )
 );
 
-echo flz_ui()->button_save(
+echo flzlib_ui()->button_save(
     array(
         'label' => 'Speichern',
     )
 );
 
-echo flz_ui()->button_delete(
+echo flzlib_ui()->button_delete(
     array(
         'label' => 'Eintrag löschen',
     )
 );
 
-echo flz_ui()->button_filter(
+echo flzlib_ui()->button_filter(
     array(
         'label' => 'Liste filtern',
     )
@@ -211,14 +211,14 @@ Sicherheitsabfrage:
 Die Standardfrage kann überschrieben oder bewusst deaktiviert werden:
 
 ```php
-echo flz_ui()->button_reset(
+echo flzlib_ui()->button_reset(
     array(
         'label'   => 'Teilnehmerliste leeren',
         'confirm' => 'Wirklich alle Teilnehmer löschen?',
     )
 );
 
-echo flz_ui()->button_delete(
+echo flzlib_ui()->button_delete(
     array(
         'label'   => 'Testeintrag löschen',
         'confirm' => false,
@@ -229,7 +229,7 @@ echo flz_ui()->button_delete(
 Icon-Buttons sind im Normalfall icon-only. Der Text wird visuell ausgeblendet, der Browser-Titel erscheint beim Hover. `icon_alt` muss die Funktion beschreiben, nicht die Grafik:
 
 ```php
-echo flz_ui()->icon_button(
+echo flzlib_ui()->icon_button(
     array(
         'icon'     => 'plus',
         'icon_alt' => 'Neue AG anlegen',
@@ -248,7 +248,7 @@ Komponenten laufen. So bleiben Sicherheitsfelder und Markup zentral
 änderbar:
 
 ```php
-echo flz_ui()->form_start(
+echo flzlib_ui()->form_start(
     array(
         'method'     => 'post',
         'action'     => admin_url('admin-post.php'),
@@ -261,15 +261,15 @@ echo flz_ui()->form_start(
     )
 );
 
-echo flz_ui()->hidden('selected', $selected_id);
-echo flz_ui()->form_end();
+echo flzlib_ui()->hidden('selected', $selected_id);
+echo flzlib_ui()->form_end();
 ```
 
 Für einzelne riskante Aktionen in Tabellen gibt es `action_form_button()`. Die
 Komponente rendert Formular, Hidden Fields, Nonce und Button-Preset zusammen:
 
 ```php
-echo flz_ui()->action_form_button(
+echo flzlib_ui()->action_form_button(
     array(
         'preset' => 'delete',
         'label'  => 'Datensatz löschen',
@@ -283,7 +283,7 @@ echo flz_ui()->action_form_button(
 ```
 
 ```php
-echo flz_ui()->input(
+echo flzlib_ui()->input(
     'email',
     array(
         'name'        => 'email',
@@ -295,7 +295,7 @@ echo flz_ui()->input(
     )
 );
 
-echo flz_ui()->input(
+echo flzlib_ui()->input(
     'time',
     array(
         'name'     => 'start_time',
@@ -328,7 +328,7 @@ Für Speziallayouts wie Karten oder Tabellen gibt es zusätzlich einzelne
 Choice-Inputs ohne Wrapper:
 
 ```php
-echo flz_ui()->radio_input(
+echo flzlib_ui()->radio_input(
     array(
         'name'     => 'slot_id',
         'value'    => $slot_id,
@@ -344,7 +344,7 @@ Wiederkehrende CSV-Bereiche sollen über `csv_panel()` laufen. Dadurch bleiben
 Format-Hinweis, Export, Upload-Formular und riskante Import-Bestätigung zentral:
 
 ```php
-echo flz_ui()->csv_panel(
+echo flzlib_ui()->csv_panel(
     array(
         'title'       => 'Lehrkräfte CSV',
         'description' => 'CSV exportieren oder neue Daten importieren.',
@@ -365,7 +365,7 @@ echo flz_ui()->csv_panel(
 Nicht verarbeitete CSV-Zeilen können zentral angezeigt werden:
 
 ```php
-echo flz_ui()->csv_unprocessed_notice($unprocessed_rows);
+echo flzlib_ui()->csv_unprocessed_notice($unprocessed_rows);
 ```
 
 ## Field Matrix
@@ -375,7 +375,7 @@ Sie rendert mindestens eine Zeile und ergänzt per Plus-Button weitere leere
 Zeilen:
 
 ```php
-echo flz_ui()->field_matrix(
+echo flzlib_ui()->field_matrix(
     array(
         'id'       => 'flz-ags-slots',
         'rows'     => $slot_rows,
@@ -410,7 +410,7 @@ orientiert sich an den News-Kacheln der Website: Bild oben, klare Typografie,
 Kurztext, Metadaten und dezente Aktionen.
 
 ```php
-echo flz_ui()->card(
+echo flzlib_ui()->card(
     array(
         'image_url' => $image_url,
         'image_alt' => 'Basketball AG',
@@ -426,7 +426,7 @@ echo flz_ui()->card(
     )
 );
 
-echo flz_ui()->choice_card(
+echo flzlib_ui()->choice_card(
     array(
         'name'     => 'slot_id',
         'value'    => $slot_id,
@@ -447,7 +447,7 @@ Aktionszelle; die Felder werden über das HTML-Attribut `form` zugeordnet. So
 bleibt das Tabellen-Markup gültig.
 
 ```php
-echo flz_ui()->button_new(
+echo flzlib_ui()->button_new(
     array(
         'label' => 'Neue Schule anlegen',
         'attrs' => array(
@@ -456,7 +456,7 @@ echo flz_ui()->button_new(
     )
 );
 
-echo flz_ui()->editable_row(
+echo flzlib_ui()->editable_row(
     array(
         'id'         => 'flz-school-new',
         'new'        => true,
@@ -525,10 +525,10 @@ $schema = array(
     ),
 );
 
-$result = flz_ui_validate($_POST, $schema);
+$result = flzlib_ui_validate($_POST, $schema);
 
 if (!$result->is_valid()) {
-    echo flz_ui()->notice($result->first_error(), 'error');
+    echo flzlib_ui()->notice($result->first_error(), 'error');
 }
 
 $values = $result->values();
@@ -561,7 +561,7 @@ Die Optik ist absichtlich ruhig: dezente Rundungen, klare Fokuszustände, zurüc
 
 ## Interne Struktur
 
-`Flz_Ui_Components_Renderer` bleibt die öffentliche Fassade für Templates.
+`Flzlib_Ui_Components_Renderer` bleibt die öffentliche Fassade für Templates.
 Die Implementierung ist intern in Cluster aufgeteilt:
 
 - Formular-Rendering

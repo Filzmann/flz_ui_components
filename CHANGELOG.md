@@ -8,16 +8,16 @@ ergänzt.
 
 - Dual-Use/Vendoring: Konstanten `defined()`-guarded, Class-/Function-Requires
   guarded, Funktionsdeklarationen in einem `function_exists`-Block;
-  `FLZ_UI_COMPONENTS_URL` wird aus `plugin_dir_url(__FILE__)` abgeleitet (statt
+  `FLZLIB_UI_COMPONENTS_URL` wird aus `plugin_dir_url(__FILE__)` abgeleitet (statt
   `plugins_url()` mit hartkodiertem Verzeichnis); Demo-Admin-Seite registriert nur
-  ohne `FLZ_UI_COMPONENTS_EMBEDDED`. Dadurch als vendored Kopie in Fachplugins
+  ohne `FLZLIB_UI_COMPONENTS_EMBEDDED`. Dadurch als vendored Kopie in Fachplugins
   ladbar, ohne mit einer Standalone-Kopie zu kollidieren. Tests:
   `tests/embedded-contract-smoke.php`, `tests/standalone-hooks-smoke.php`,
   `tests/double-include-smoke.php`. Sync in Fachplugins via Workspace-Skript
   `scripts/sync-vendored-libs`.
 ## 0.2.1-rc.4 (2026-12-09)
 
-- - PCP-Härtung für den wordpress.org-Scan: Nonce-Hinweise der read-only GET-Helfer (`flz_ui_admin_orderby`, `flz_ui_admin_order`, `flz_ui_admin_filter_text`) per dokumentiertem `phpcs:ignore` unterdrückt; Schreibzugriffe bleiben nonce-geschützt.
+- - PCP-Härtung für den wordpress.org-Scan: Nonce-Hinweise der read-only GET-Helfer (`flzlib_ui_admin_orderby`, `flzlib_ui_admin_order`, `flzlib_ui_admin_filter_text`) per dokumentiertem `phpcs:ignore` unterdrückt; Schreibzugriffe bleiben nonce-geschützt.
 
 ## 0.2.1-rc.3
 

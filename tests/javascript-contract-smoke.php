@@ -31,4 +31,4 @@ foreach (
     }
 }
 
-echo "OK: flz_ui_components JavaScript interaction contract smoke test\n";
+echo "OK: flzlib_ui_components JavaScript interaction contract smoke test\n";

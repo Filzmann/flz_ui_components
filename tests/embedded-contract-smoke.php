@@ -1,6 +1,6 @@
 <?php
 /**
- * Embedded-Contract: flz_ui_components muss als vendored Kopie in ein
+ * Embedded-Contract: flzlib_ui_components muss als vendored Kopie in ein
  * Fachplugin ladbar sein. Dabei darf die Demo-Admin-Seite nicht registriert
  * werden, Asset-Registrierung und Block-Kategorie muessen erhalten bleiben,
  * und die Asset-URL muss aus der eigenen Dateiposition abgeleitet werden.
@@ -16,16 +16,16 @@ if ( PHP_SAPI !== 'cli' ) {
 
 define( 'ABSPATH', __DIR__ . '/' );
 
-$GLOBALS['flz_ui_test_hooks'] = array();
+$GLOBALS['flzlib_ui_test_hooks'] = array();
 
 function add_action( string $hook, $callback = null, int $priority = 10, int $accepted_args = 1 ): void
 {
-    $GLOBALS['flz_ui_test_hooks'][ $hook ][] = $callback;
+    $GLOBALS['flzlib_ui_test_hooks'][ $hook ][] = $callback;
 }
 
 function add_filter( string $hook, $callback = null, int $priority = 10, int $accepted_args = 1 ): void
 {
-    $GLOBALS['flz_ui_test_hooks'][ $hook ][] = $callback;
+    $GLOBALS['flzlib_ui_test_hooks'][ $hook ][] = $callback;
 }
 
 function plugin_dir_path( string $file ): string
@@ -45,9 +45,9 @@ function plugins_url( string $path = '' ): string
 }
 
 // Sentinel: Eine andere Kopie (Standalone-Plugin oder anderes Fachplugin) war zuerst.
-define( 'FLZ_UI_COMPONENTS_VERSION', '0.2.1-rc.4' );
+define( 'FLZLIB_UI_COMPONENTS_VERSION', '0.2.1-rc.4' );
 // Embedded-Modus: die Demo-Admin-Seite darf nicht registriert werden.
-define( 'FLZ_UI_COMPONENTS_EMBEDDED', true );
+define( 'FLZLIB_UI_COMPONENTS_EMBEDDED', true );
 
 set_error_handler( static function ( int $errno, string $errstr ): bool {
     throw new ErrorException( $errstr, $errno );
@@ -58,11 +58,11 @@ require $main;
 
 restore_error_handler();
 
-$hooks = $GLOBALS['flz_ui_test_hooks'];
+$hooks = $GLOBALS['flzlib_ui_test_hooks'];
 $failures = array();
 
-if ( '0.2.1-rc.4' !== FLZ_UI_COMPONENTS_VERSION ) {
-    $failures[] = 'FLZ_UI_COMPONENTS_VERSION wurde ueberschrieben.';
+if ( '0.2.1-rc.4' !== FLZLIB_UI_COMPONENTS_VERSION ) {
+    $failures[] = 'FLZLIB_UI_COMPONENTS_VERSION wurde ueberschrieben.';
 }
 if ( isset( $hooks['admin_menu'] ) ) {
     $failures[] = 'Embedded-Modus registriert die Demo-Admin-Seite.';
@@ -73,13 +73,13 @@ if ( ! isset( $hooks['wp_enqueue_scripts'] ) || ! isset( $hooks['admin_enqueue_s
 if ( ! isset( $hooks['block_categories_all'] ) ) {
     $failures[] = 'Block-Kategorie fehlt nach dem Laden.';
 }
-if ( FLZ_UI_COMPONENTS_URL !== plugin_dir_url( $main ) || str_starts_with( FLZ_UI_COMPONENTS_URL, 'PLUGINS_URL_MARKER:' ) ) {
-    $failures[] = 'FLZ_UI_COMPONENTS_URL wird nicht aus der eigenen Dateiposition abgeleitet.';
+if ( FLZLIB_UI_COMPONENTS_URL !== plugin_dir_url( $main ) || str_starts_with( FLZLIB_UI_COMPONENTS_URL, 'PLUGINS_URL_MARKER:' ) ) {
+    $failures[] = 'FLZLIB_UI_COMPONENTS_URL wird nicht aus der eigenen Dateiposition abgeleitet.';
 }
-if ( ! function_exists( 'flz_ui' ) || ! function_exists( 'flz_ui_validate' ) ) {
+if ( ! function_exists( 'flzlib_ui' ) || ! function_exists( 'flzlib_ui_validate' ) ) {
     $failures[] = 'Globale UI-Funktionen fehlen nach dem Laden.';
 }
-if ( ! class_exists( 'Flz_Ui_Components_Renderer' ) ) {
+if ( ! class_exists( 'Flzlib_Ui_Components_Renderer' ) ) {
     $failures[] = 'Renderer-Klasse fehlt nach dem Laden.';
 }
 
@@ -87,4 +87,4 @@ if ( $failures ) {
     throw new RuntimeException( implode( ' ', $failures ) );
 }
 
-echo "OK: flz_ui_components embedded contract smoke test\n";
+echo "OK: flzlib_ui_components embedded contract smoke test\n";

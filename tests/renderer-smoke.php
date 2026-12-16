@@ -86,7 +86,7 @@ if (!function_exists('disabled')) {
 require_once __DIR__ . '/../includes/class-flz-ui-components-validation-result.php';
 require_once __DIR__ . '/../includes/class-flz-ui-components-renderer.php';
 
-function flz_ui_components_renderer_assert($condition, string $message): void
+function flzlib_ui_components_renderer_assert($condition, string $message): void
 {
     if (!$condition) {
         fwrite(STDERR, $message . PHP_EOL);
@@ -94,7 +94,7 @@ function flz_ui_components_renderer_assert($condition, string $message): void
     }
 }
 
-$renderer = new Flz_Ui_Components_Renderer();
+$renderer = new Flzlib_Ui_Components_Renderer();
 $thrown = false;
 
 try {
@@ -108,35 +108,35 @@ try {
     $thrown = true;
 }
 
-flz_ui_components_renderer_assert($thrown, 'Icon-Button ohne icon_alt wurde nicht abgelehnt.');
+flzlib_ui_components_renderer_assert($thrown, 'Icon-Button ohne icon_alt wurde nicht abgelehnt.');
 
 $button = $renderer->button_new();
-flz_ui_components_renderer_assert(false !== strpos($button, 'aria-label="Neu anlegen"'), 'Plus-Button enthält keinen funktionalen Icon-Alternativtext.');
-flz_ui_components_renderer_assert(false !== strpos($button, 'title="Neu anlegen"'), 'Icon-only Button enthält keinen Hover-Titel.');
+flzlib_ui_components_renderer_assert(false !== strpos($button, 'aria-label="Neu anlegen"'), 'Plus-Button enthält keinen funktionalen Icon-Alternativtext.');
+flzlib_ui_components_renderer_assert(false !== strpos($button, 'title="Neu anlegen"'), 'Icon-only Button enthält keinen Hover-Titel.');
 
 $delete_button = $renderer->button_delete(array('label' => 'Eintrag löschen'));
-flz_ui_components_renderer_assert(false !== strpos($delete_button, 'flz-ui-button--danger'), 'Löschen-Button nutzt nicht die Danger-Variante.');
-flz_ui_components_renderer_assert(false !== strpos($delete_button, 'aria-label="Eintrag löschen"'), 'Löschen-Button nutzt keinen funktionalen Alt-Text.');
-flz_ui_components_renderer_assert(false !== strpos($delete_button, 'type="submit"'), 'Löschen-Button sendet Formulare nicht standardmäßig ab.');
-flz_ui_components_renderer_assert(false !== strpos($delete_button, 'data-flz-ui-confirm='), 'Löschen-Button hat keine deklarative Sicherheitsabfrage.');
-flz_ui_components_renderer_assert(false === strpos($delete_button, 'onclick='), 'Löschen-Button enthält weiterhin einen CSP-unsicheren Inline-Handler.');
+flzlib_ui_components_renderer_assert(false !== strpos($delete_button, 'flz-ui-button--danger'), 'Löschen-Button nutzt nicht die Danger-Variante.');
+flzlib_ui_components_renderer_assert(false !== strpos($delete_button, 'aria-label="Eintrag löschen"'), 'Löschen-Button nutzt keinen funktionalen Alt-Text.');
+flzlib_ui_components_renderer_assert(false !== strpos($delete_button, 'type="submit"'), 'Löschen-Button sendet Formulare nicht standardmäßig ab.');
+flzlib_ui_components_renderer_assert(false !== strpos($delete_button, 'data-flz-ui-confirm='), 'Löschen-Button hat keine deklarative Sicherheitsabfrage.');
+flzlib_ui_components_renderer_assert(false === strpos($delete_button, 'onclick='), 'Löschen-Button enthält weiterhin einen CSP-unsicheren Inline-Handler.');
 
 $upload_button = $renderer->button_upload(array('label' => 'CSV importieren'));
-flz_ui_components_renderer_assert(false !== strpos($upload_button, 'flz-ui-button--warning'), 'Upload-/Import-Button nutzt nicht die Warning-Variante.');
-flz_ui_components_renderer_assert(false !== strpos($upload_button, 'überschrieben'), 'Upload-/Import-Button warnt nicht vor Überschreiben.');
+flzlib_ui_components_renderer_assert(false !== strpos($upload_button, 'flz-ui-button--warning'), 'Upload-/Import-Button nutzt nicht die Warning-Variante.');
+flzlib_ui_components_renderer_assert(false !== strpos($upload_button, 'überschrieben'), 'Upload-/Import-Button warnt nicht vor Überschreiben.');
 
 $filter_button = $renderer->button_filter(array('label' => 'Liste filtern'));
-flz_ui_components_renderer_assert(false !== strpos($filter_button, 'aria-label="Liste filtern"'), 'Filtern-Button nutzt keinen funktionalen Alt-Text.');
+flzlib_ui_components_renderer_assert(false !== strpos($filter_button, 'aria-label="Liste filtern"'), 'Filtern-Button nutzt keinen funktionalen Alt-Text.');
 
 $form = $renderer->form_start(array('method' => 'get', 'hidden' => array('page' => 'flz-ui-components')));
-flz_ui_components_renderer_assert(false !== strpos($form, '<form'), 'Formularstart wurde nicht gerendert.');
-flz_ui_components_renderer_assert(false !== strpos($form, 'method="get"'), 'Formularmethode wurde nicht übernommen.');
-flz_ui_components_renderer_assert(false !== strpos($form, 'name="page"'), 'Hidden Field im Formularstart fehlt.');
-flz_ui_components_renderer_assert(false !== strpos($form, 'value="flz-ui-components"'), 'Hidden-Field-Wert wurde nicht gerendert.');
+flzlib_ui_components_renderer_assert(false !== strpos($form, '<form'), 'Formularstart wurde nicht gerendert.');
+flzlib_ui_components_renderer_assert(false !== strpos($form, 'method="get"'), 'Formularmethode wurde nicht übernommen.');
+flzlib_ui_components_renderer_assert(false !== strpos($form, 'name="page"'), 'Hidden Field im Formularstart fehlt.');
+flzlib_ui_components_renderer_assert(false !== strpos($form, 'value="flz-ui-components"'), 'Hidden-Field-Wert wurde nicht gerendert.');
 
 $hidden = $renderer->hidden('selected', 17, array('id' => 'selected'));
-flz_ui_components_renderer_assert(false !== strpos($hidden, 'type="hidden"'), 'Hidden Helper rendert kein Hidden Input.');
-flz_ui_components_renderer_assert(false !== strpos($hidden, 'name="selected"'), 'Hidden Helper übernimmt den Feldnamen nicht.');
+flzlib_ui_components_renderer_assert(false !== strpos($hidden, 'type="hidden"'), 'Hidden Helper rendert kein Hidden Input.');
+flzlib_ui_components_renderer_assert(false !== strpos($hidden, 'name="selected"'), 'Hidden Helper übernimmt den Feldnamen nicht.');
 
 $icon_button = $renderer->icon_button(
     array(
@@ -144,16 +144,16 @@ $icon_button = $renderer->icon_button(
         'icon_alt' => 'Eintrag bearbeiten',
     )
 );
-flz_ui_components_renderer_assert(false !== strpos($icon_button, 'flz-ui-sr-only'), 'Icon-Button blendet den Text nicht visuell aus.');
-flz_ui_components_renderer_assert(false !== strpos($icon_button, 'aria-label="Eintrag bearbeiten"'), 'Icon-Button nutzt den funktionalen Alt-Text nicht als Accessible Name.');
+flzlib_ui_components_renderer_assert(false !== strpos($icon_button, 'flz-ui-sr-only'), 'Icon-Button blendet den Text nicht visuell aus.');
+flzlib_ui_components_renderer_assert(false !== strpos($icon_button, 'aria-label="Eintrag bearbeiten"'), 'Icon-Button nutzt den funktionalen Alt-Text nicht als Accessible Name.');
 
 $radio = $renderer->radio_input(array('name' => 'slot_id', 'value' => 3, 'checked' => true, 'required' => true));
-flz_ui_components_renderer_assert(false !== strpos($radio, 'type="radio"'), 'Radio-Input Helper rendert kein Radio Input.');
-flz_ui_components_renderer_assert(false !== strpos($radio, 'checked'), 'Radio-Input Helper übernimmt checked nicht.');
+flzlib_ui_components_renderer_assert(false !== strpos($radio, 'type="radio"'), 'Radio-Input Helper rendert kein Radio Input.');
+flzlib_ui_components_renderer_assert(false !== strpos($radio, 'checked'), 'Radio-Input Helper übernimmt checked nicht.');
 
 $checkbox = $renderer->checkbox_input(array('name' => 'active', 'checked' => true));
-flz_ui_components_renderer_assert(false !== strpos($checkbox, 'type="checkbox"'), 'Checkbox-Input Helper rendert kein Checkbox Input.');
-flz_ui_components_renderer_assert(false !== strpos($checkbox, 'checked'), 'Checkbox-Input Helper übernimmt checked nicht.');
+flzlib_ui_components_renderer_assert(false !== strpos($checkbox, 'type="checkbox"'), 'Checkbox-Input Helper rendert kein Checkbox Input.');
+flzlib_ui_components_renderer_assert(false !== strpos($checkbox, 'checked'), 'Checkbox-Input Helper übernimmt checked nicht.');
 
 $field = $renderer->input(
     'email',
@@ -164,8 +164,8 @@ $field = $renderer->input(
     )
 );
 
-flz_ui_components_renderer_assert(false !== strpos($field, 'type="email"'), 'E-Mail-Feld wurde nicht gerendert.');
-flz_ui_components_renderer_assert(false !== strpos($field, 'required'), 'Pflichtfeld-Attribut fehlt.');
+flzlib_ui_components_renderer_assert(false !== strpos($field, 'type="email"'), 'E-Mail-Feld wurde nicht gerendert.');
+flzlib_ui_components_renderer_assert(false !== strpos($field, 'required'), 'Pflichtfeld-Attribut fehlt.');
 
 $editable_row = $renderer->editable_row(
     array(
@@ -209,14 +209,14 @@ $editable_row = $renderer->editable_row(
     )
 );
 
-flz_ui_components_renderer_assert(false !== strpos($editable_row, 'data-flz-ui-editable-row'), 'Editable Row enthält kein Zeilen-Datenattribut.');
-flz_ui_components_renderer_assert(false !== strpos($editable_row, 'data-flz-ui-edit-row'), 'Editable Row enthält keinen Edit-Trigger.');
-flz_ui_components_renderer_assert(false !== strpos($editable_row, 'data-flz-ui-cancel-edit-row'), 'Editable Row enthält keinen Abbrechen-Trigger.');
-flz_ui_components_renderer_assert(false !== strpos($editable_row, 'form="demo-row-1-form"'), 'Editable Row bindet Felder nicht an das Zeilenformular.');
-flz_ui_components_renderer_assert(false !== strpos($editable_row, 'data-flz-ui-editable-details-for="demo-row-1"'), 'Editable Row rendert keine Detailzeile.');
-flz_ui_components_renderer_assert(false !== strpos($editable_row, 'name="registration_note"'), 'Editable Row rendert keinen Rich-Text-Editor in der Detailzeile.');
-flz_ui_components_renderer_assert(false !== strpos($editable_row, 'form="demo-row-1-form"'), 'Der Rich-Text-Editor ist nicht an das Zeilenformular gebunden.');
-flz_ui_components_renderer_assert(false !== strpos($editable_row, 'data-flz-ui-editable-editor'), 'Der Rich-Text-Editor hat keinen deklarativen Synchronisationsmarker.');
+flzlib_ui_components_renderer_assert(false !== strpos($editable_row, 'data-flz-ui-editable-row'), 'Editable Row enthält kein Zeilen-Datenattribut.');
+flzlib_ui_components_renderer_assert(false !== strpos($editable_row, 'data-flz-ui-edit-row'), 'Editable Row enthält keinen Edit-Trigger.');
+flzlib_ui_components_renderer_assert(false !== strpos($editable_row, 'data-flz-ui-cancel-edit-row'), 'Editable Row enthält keinen Abbrechen-Trigger.');
+flzlib_ui_components_renderer_assert(false !== strpos($editable_row, 'form="demo-row-1-form"'), 'Editable Row bindet Felder nicht an das Zeilenformular.');
+flzlib_ui_components_renderer_assert(false !== strpos($editable_row, 'data-flz-ui-editable-details-for="demo-row-1"'), 'Editable Row rendert keine Detailzeile.');
+flzlib_ui_components_renderer_assert(false !== strpos($editable_row, 'name="registration_note"'), 'Editable Row rendert keinen Rich-Text-Editor in der Detailzeile.');
+flzlib_ui_components_renderer_assert(false !== strpos($editable_row, 'form="demo-row-1-form"'), 'Der Rich-Text-Editor ist nicht an das Zeilenformular gebunden.');
+flzlib_ui_components_renderer_assert(false !== strpos($editable_row, 'data-flz-ui-editable-editor'), 'Der Rich-Text-Editor hat keinen deklarativen Synchronisationsmarker.');
 
 $new_row = $renderer->editable_row(
     array(
@@ -233,9 +233,9 @@ $new_row = $renderer->editable_row(
     )
 );
 
-flz_ui_components_renderer_assert(false !== strpos($new_row, 'data-flz-ui-new-row'), 'Neue Editable Row ist nicht als Einfügezeile markiert.');
-flz_ui_components_renderer_assert(false !== strpos($new_row, 'hidden'), 'Neue Editable Row ist nicht initial versteckt.');
-flz_ui_components_renderer_assert(false !== strpos($new_row, 'is-editing'), 'Neue Editable Row startet nicht im Bearbeitungsmodus.');
+flzlib_ui_components_renderer_assert(false !== strpos($new_row, 'data-flz-ui-new-row'), 'Neue Editable Row ist nicht als Einfügezeile markiert.');
+flzlib_ui_components_renderer_assert(false !== strpos($new_row, 'hidden'), 'Neue Editable Row ist nicht initial versteckt.');
+flzlib_ui_components_renderer_assert(false !== strpos($new_row, 'is-editing'), 'Neue Editable Row startet nicht im Bearbeitungsmodus.');
 
 $action_form = $renderer->action_form_button(
     array(
@@ -244,10 +244,10 @@ $action_form = $renderer->action_form_button(
         'hidden' => array('record_id' => 7),
     )
 );
-flz_ui_components_renderer_assert(false !== strpos($action_form, '<form'), 'Action Form rendert kein Formular.');
-flz_ui_components_renderer_assert(false !== strpos($action_form, 'name="record_id"'), 'Action Form übernimmt Hidden Fields nicht.');
-flz_ui_components_renderer_assert(false !== strpos($action_form, 'data-flz-ui-confirm='), 'Action Form übernimmt riskantes Button-Preset nicht.');
-flz_ui_components_renderer_assert(false === strpos($action_form, 'onclick='), 'Action Form enthält weiterhin einen Inline-Handler.');
+flzlib_ui_components_renderer_assert(false !== strpos($action_form, '<form'), 'Action Form rendert kein Formular.');
+flzlib_ui_components_renderer_assert(false !== strpos($action_form, 'name="record_id"'), 'Action Form übernimmt Hidden Fields nicht.');
+flzlib_ui_components_renderer_assert(false !== strpos($action_form, 'data-flz-ui-confirm='), 'Action Form übernimmt riskantes Button-Preset nicht.');
+flzlib_ui_components_renderer_assert(false === strpos($action_form, 'onclick='), 'Action Form enthält weiterhin einen Inline-Handler.');
 
 $unsafe_button = $renderer->button(
     array(
@@ -255,8 +255,8 @@ $unsafe_button = $renderer->button(
         'attrs' => array('onclick' => 'alert(document.cookie)', 'onfocus' => 'alert(1)'),
     )
 );
-flz_ui_components_renderer_assert(false === strpos($unsafe_button, 'onclick='), 'Ein frei übergebenes onclick-Attribut wurde gerendert.');
-flz_ui_components_renderer_assert(false === strpos($unsafe_button, 'onfocus='), 'Ein frei übergebenes onfocus-Attribut wurde gerendert.');
+flzlib_ui_components_renderer_assert(false === strpos($unsafe_button, 'onclick='), 'Ein frei übergebenes onclick-Attribut wurde gerendert.');
+flzlib_ui_components_renderer_assert(false === strpos($unsafe_button, 'onfocus='), 'Ein frei übergebenes onfocus-Attribut wurde gerendert.');
 
 $floating_panel = $renderer->floating_action_panel(
     array(
@@ -267,11 +267,11 @@ $floating_panel = $renderer->floating_action_panel(
         'open'         => true,
     )
 );
-flz_ui_components_renderer_assert(false !== strpos($floating_panel, 'flz-ui-floating-panel'), 'Floating Action Panel rendert keine Panel-Klasse.');
-flz_ui_components_renderer_assert(false !== strpos($floating_panel, 'data-flz-ui-floating-panel-open'), 'Floating Action Panel rendert keinen Öffnen-Trigger.');
-flz_ui_components_renderer_assert(false !== strpos($floating_panel, 'flz-ui-floating-panel__drawer'), 'Floating Action Panel rendert keinen Drawer.');
-flz_ui_components_renderer_assert(false !== strpos($floating_panel, '<form><input name="demo"'), 'Floating Action Panel erhält Formular-HTML nicht.');
-flz_ui_components_renderer_assert(false !== strpos($floating_panel, 'is-open'), 'Floating Action Panel übernimmt offenen Startzustand nicht.');
+flzlib_ui_components_renderer_assert(false !== strpos($floating_panel, 'flz-ui-floating-panel'), 'Floating Action Panel rendert keine Panel-Klasse.');
+flzlib_ui_components_renderer_assert(false !== strpos($floating_panel, 'data-flz-ui-floating-panel-open'), 'Floating Action Panel rendert keinen Öffnen-Trigger.');
+flzlib_ui_components_renderer_assert(false !== strpos($floating_panel, 'flz-ui-floating-panel__drawer'), 'Floating Action Panel rendert keinen Drawer.');
+flzlib_ui_components_renderer_assert(false !== strpos($floating_panel, '<form><input name="demo"'), 'Floating Action Panel erhält Formular-HTML nicht.');
+flzlib_ui_components_renderer_assert(false !== strpos($floating_panel, 'is-open'), 'Floating Action Panel übernimmt offenen Startzustand nicht.');
 
 $csv_panel = $renderer->csv_panel(
     array(
@@ -288,12 +288,12 @@ $csv_panel = $renderer->csv_panel(
         ),
     )
 );
-flz_ui_components_renderer_assert(false !== strpos($csv_panel, 'flz-ui-csv-panel'), 'CSV Panel rendert keine Panel-Klasse.');
-flz_ui_components_renderer_assert(false !== strpos($csv_panel, 'type="file"'), 'CSV Panel rendert kein Dateifeld.');
-flz_ui_components_renderer_assert(false !== strpos($csv_panel, 'multipart/form-data'), 'CSV Panel setzt kein Multipart-Formular.');
-flz_ui_components_renderer_assert(false !== strpos($csv_panel, 'Datei nur prüfen'), 'CSV Panel rendert keine zusätzliche Prüfoption.');
-flz_ui_components_renderer_assert(false !== strpos($csv_panel, 'name="dry_run"'), 'CSV Panel bindet die zusätzliche Prüfoption nicht an das Upload-Formular.');
-flz_ui_components_renderer_assert(false !== strpos($csv_panel, '<span class="flz-ui-button__label">CSV importieren</span>'), 'CSV Panel kann den sichtbaren Text des Upload-Buttons nicht anfordern.');
+flzlib_ui_components_renderer_assert(false !== strpos($csv_panel, 'flz-ui-csv-panel'), 'CSV Panel rendert keine Panel-Klasse.');
+flzlib_ui_components_renderer_assert(false !== strpos($csv_panel, 'type="file"'), 'CSV Panel rendert kein Dateifeld.');
+flzlib_ui_components_renderer_assert(false !== strpos($csv_panel, 'multipart/form-data'), 'CSV Panel setzt kein Multipart-Formular.');
+flzlib_ui_components_renderer_assert(false !== strpos($csv_panel, 'Datei nur prüfen'), 'CSV Panel rendert keine zusätzliche Prüfoption.');
+flzlib_ui_components_renderer_assert(false !== strpos($csv_panel, 'name="dry_run"'), 'CSV Panel bindet die zusätzliche Prüfoption nicht an das Upload-Formular.');
+flzlib_ui_components_renderer_assert(false !== strpos($csv_panel, '<span class="flz-ui-button__label">CSV importieren</span>'), 'CSV Panel kann den sichtbaren Text des Upload-Buttons nicht anfordern.');
 
 $field_matrix = $renderer->field_matrix(
     array(
@@ -305,9 +305,9 @@ $field_matrix = $renderer->field_matrix(
         ),
     )
 );
-flz_ui_components_renderer_assert(false !== strpos($field_matrix, 'data-flz-ui-field-matrix="demo-matrix"'), 'Field Matrix enthält kein Matrix-Datenattribut.');
-flz_ui_components_renderer_assert(false !== strpos($field_matrix, 'data-flz-ui-field-matrix-template'), 'Field Matrix enthält keine Template-Zeile.');
-flz_ui_components_renderer_assert(false !== strpos($field_matrix, 'data-flz-ui-add-matrix-row="demo-matrix"'), 'Field Matrix enthält keinen Plus-Trigger.');
+flzlib_ui_components_renderer_assert(false !== strpos($field_matrix, 'data-flz-ui-field-matrix="demo-matrix"'), 'Field Matrix enthält kein Matrix-Datenattribut.');
+flzlib_ui_components_renderer_assert(false !== strpos($field_matrix, 'data-flz-ui-field-matrix-template'), 'Field Matrix enthält keine Template-Zeile.');
+flzlib_ui_components_renderer_assert(false !== strpos($field_matrix, 'data-flz-ui-add-matrix-row="demo-matrix"'), 'Field Matrix enthält keinen Plus-Trigger.');
 
 $card = $renderer->card(
     array(
@@ -319,9 +319,9 @@ $card = $renderer->card(
         'actions'   => array(array('href' => '#', 'label' => 'Details anzeigen')),
     )
 );
-flz_ui_components_renderer_assert(false !== strpos($card, 'flz-ui-card'), 'Card rendert keine Kartenklasse.');
-flz_ui_components_renderer_assert(false !== strpos($card, 'alt="Demo-Karte"'), 'Card übernimmt keinen Bild-Alternativtext.');
-flz_ui_components_renderer_assert(false !== strpos($card, '<dt>Zeit</dt><dd>14:30</dd>'), 'Card rendert Metadaten nicht.');
+flzlib_ui_components_renderer_assert(false !== strpos($card, 'flz-ui-card'), 'Card rendert keine Kartenklasse.');
+flzlib_ui_components_renderer_assert(false !== strpos($card, 'alt="Demo-Karte"'), 'Card übernimmt keinen Bild-Alternativtext.');
+flzlib_ui_components_renderer_assert(false !== strpos($card, '<dt>Zeit</dt><dd>14:30</dd>'), 'Card rendert Metadaten nicht.');
 
 $choice_card = $renderer->choice_card(
     array(
@@ -332,8 +332,8 @@ $choice_card = $renderer->choice_card(
         'disabled' => true,
     )
 );
-flz_ui_components_renderer_assert(false !== strpos($choice_card, 'flz-ui-choice-card'), 'Choice Card rendert keine Auswahlkartenklasse.');
-flz_ui_components_renderer_assert(false !== strpos($choice_card, 'type="radio"'), 'Choice Card rendert kein Radio Input.');
-flz_ui_components_renderer_assert(false !== strpos($choice_card, 'data-disabled="true"'), 'Choice Card markiert deaktivierte Auswahl nicht.');
+flzlib_ui_components_renderer_assert(false !== strpos($choice_card, 'flz-ui-choice-card'), 'Choice Card rendert keine Auswahlkartenklasse.');
+flzlib_ui_components_renderer_assert(false !== strpos($choice_card, 'type="radio"'), 'Choice Card rendert kein Radio Input.');
+flzlib_ui_components_renderer_assert(false !== strpos($choice_card, 'data-disabled="true"'), 'Choice Card markiert deaktivierte Auswahl nicht.');
 
-echo 'OK: flz_ui_components renderer smoke test' . PHP_EOL;
+echo 'OK: flzlib_ui_components renderer smoke test' . PHP_EOL;

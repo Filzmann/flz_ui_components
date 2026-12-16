@@ -1,4 +1,4 @@
-# Regeln für flz_ui_components
+# Regeln für flzlib_ui_components
 
 Dieses Repository enthält ausschließlich das Shared-Plugin
 `flz_ui_components`. Quellcode wird hier bearbeitet und in WordPress nur per
@@ -17,9 +17,9 @@ abgelehnt). Stattdessen werden die Runtime-Dateien (Hauptfile, `includes/`,
 `lib/`-Verzeichnisse der Fachplugins gepackt. Das Hauptfile ist daher
 doppel-include-sicher: Konstanten sind `defined()`-guarded, Class-/Function-
 Requires guarded, Funktionsdeklarationen in einem `function_exists`-Block,
-`FLZ_UI_COMPONENTS_URL` wird aus `plugin_dir_url(__FILE__)` abgeleitet (statt
+`FLZLIB_UI_COMPONENTS_URL` wird aus `plugin_dir_url(__FILE__)` abgeleitet (statt
 `plugins_url()` mit hartkodiertem Verzeichnis), und die Demo-Admin-Seite
-registriert nur ohne `FLZ_UI_COMPONENTS_EMBEDDED`. Tests:
+registriert nur ohne `FLZLIB_UI_COMPONENTS_EMBEDDED`. Tests:
 `tests/embedded-contract-smoke.php`, `tests/standalone-hooks-smoke.php`,
 `tests/double-include-smoke.php`. Nach Änderungen hier immer
 `scripts/sync-vendored-libs` ausführen (Drift-Check in `scripts/check-fast`).

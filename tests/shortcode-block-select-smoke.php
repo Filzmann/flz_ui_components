@@ -9,7 +9,7 @@ define( 'ABSPATH', '/tmp/' );
 
 require_once dirname( __DIR__ ) . '/includes/shortcode-blocks.php';
 
-$fields = flz_ui_shortcode_block_editor_fields(
+$fields = flzlib_ui_shortcode_block_editor_fields(
 	array(
 		'school_year' => array(
 			'type'    => 'string',
@@ -49,4 +49,4 @@ if (
 	throw new RuntimeException( 'Das Gutenberg-Script rendert Select-Felder nicht mit SelectControl.' );
 }
 
-echo "OK: flz_ui_components shortcode block select smoke test\n";
+echo "OK: flzlib_ui_components shortcode block select smoke test\n";
