@@ -50,3 +50,7 @@ ergänzt.
   Ereignisattribute aus dem Renderer-Vertrag ausgeschlossen.
 - Dynamische Shortcode-Blöcke und gemeinsame Formular-/Rendering-Helfer
   stabilisiert und mit Smoke-Tests abgesichert.
+
+- wordpress.org Plugin Check: Textdomain in Übersetzungen auf slug-konforme
+  `flz-ui-components` (statt `flz_ui_components`) korrigiert; vendored Kopien
+  werden vom Sync korrekt auf die jeweilige Consumer-Textdomain umgeschrieben.
