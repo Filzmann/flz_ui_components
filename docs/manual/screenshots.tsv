@@ -1,0 +1,3 @@
+id	kategorie	zielgruppe	datei	beschreibung	synthetische_daten
+formular	hauptansicht	nutzer	screenshots/formular.png	Frontend-Formular, das UI-Komponenten verwendet, mit synthetischen Demo-Daten	ja
+admin-demo	bedienung	admin	screenshots/admin-demo.png	Admin-Demo aller UI-Komponenten mit synthetischen Demo-Daten	ja
