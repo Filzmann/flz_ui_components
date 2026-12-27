@@ -25,6 +25,10 @@ FLZ UI Components stellt wiederverwendbare, semantische, per Tastatur bedienbare
 1. Plugin installieren und aktivieren.
 2. In eigenen Plugins `Requires Plugins: flz-ui-components` deklarieren und `flzlib_ui()` verwenden.
 
+== Screenshots ==
+
+1. 1. UI-Komponenten-Demo im Backoffice (screenshot-1.png)
+
 == Changelog ==
 
 = 0.2.1-rc.4 =

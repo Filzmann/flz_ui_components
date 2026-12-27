@@ -25,6 +25,10 @@ FLZ UI Components provides reusable, semantic, keyboard-operable form components
 1. Install and activate the plugin.
 2. In your own plugins, declare `Requires Plugins: flz-ui-components` and use `flzlib_ui()`.
 
+== Screenshots ==
+
+1. UI components demo in the back office (screenshot-1.png)
+
 == Changelog ==
 
 = 0.2.1-rc.4 =
