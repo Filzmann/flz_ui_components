@@ -29,6 +29,7 @@ class_exists( 'Flzlib_Ui_Components_Validator' ) || require_once __DIR__ . '/inc
 class_exists( 'Flzlib_Ui_Components_Renderer' ) || require_once __DIR__ . '/includes/class-flz-ui-components-renderer.php';
 function_exists( 'flzlib_ui_register_shortcode_block' ) || require_once __DIR__ . '/includes/shortcode-blocks.php';
 function_exists( 'flzlib_ui_components_register_admin_demo_page' ) || require_once __DIR__ . '/includes/admin-demo.php';
+function_exists( 'flzlib_ui_assert_admin_request' ) || require_once __DIR__ . '/includes/admin-guard.php';
 
 add_action('wp_enqueue_scripts', 'flzlib_ui_components_register_assets', 5);
 add_action('admin_enqueue_scripts', 'flzlib_ui_components_register_assets', 5);
