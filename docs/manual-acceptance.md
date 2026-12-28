@@ -24,6 +24,7 @@ genau ein Ergebnis markieren und Abweichungen begründen.
 | JavaScript-Line-Coverage / Baseline / Ziel 85 % | | |
 | Drei Verbraucher-Verträge | | |
 | Reproduzierbarkeit und Archivinhalt | | |
+| Acceptance-Prüffälle (alle Fälle, automatisiert via DDEV) | `bash scripts/check-acceptance --only flz_ui_components` aus dem Workspace tagore-plugins (DDEV: ../tagore-local) | alle Fälle bestanden; vollständige Falliste in `docs/acceptance-cases.md` |
 
 ### Automatisierter Teilnachweis vom 18. Oktober 2026
 
