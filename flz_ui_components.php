@@ -2,7 +2,7 @@
 /**
  * Plugin Name: FLZ UI Components
  * Description: Gemeinsame UI-Komponenten, Formularfelder und Validierung für WordPress-Plugins.
- * Version: 0.2.1-rc.4
+ * Version: 0.2.2
  * Author: Filzmann
  * License: GPLv2 or later
  * Requires at least: 6.5
@@ -14,7 +14,7 @@ defined('ABSPATH') || exit;
 
 // Dual-Use: Als vendored Kopie in einem Fachplugin sind die Konstanten bereits
 // durch den Loader gesetzt; das Sentinel verhindert Redefine-Warnungen.
-defined('FLZLIB_UI_COMPONENTS_VERSION') || define('FLZLIB_UI_COMPONENTS_VERSION', '0.2.1-rc.4');
+defined('FLZLIB_UI_COMPONENTS_VERSION') || define('FLZLIB_UI_COMPONENTS_VERSION', '0.2.2');
 defined('FLZLIB_UI_COMPONENTS_FILE') || define('FLZLIB_UI_COMPONENTS_FILE', __FILE__);
 defined('FLZLIB_UI_COMPONENTS_DIR') || define('FLZLIB_UI_COMPONENTS_DIR', plugin_dir_path(__FILE__));
 // plugin_dir_url statt plugins_url: identisch im Standalone-Plugin, aber auch

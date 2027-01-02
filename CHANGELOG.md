@@ -15,6 +15,10 @@ ergänzt.
   `tests/embedded-contract-smoke.php`, `tests/standalone-hooks-smoke.php`,
   `tests/double-include-smoke.php`. Sync in Fachplugins via Workspace-Skript
   `scripts/sync-vendored-libs`.
+## 0.2.2
+
+- admin-guard: Textdomain als String-Literal (`'flz-ui-components'`) in allen i18n-Aufrufen; `$textdomain`-Parameter der drei Guard-/Fehlerfunktionen entfernt (Signaturänderung, alle Workspace-Aufrufer aktualisiert). Behebt die `NonSingularStringLiteralDomain`-ERRORs des wordpress.org-Upload-Scans.
+
 ## 0.2.1-rc.4 (2026-12-09)
 
 - - PCP-Härtung für den wordpress.org-Scan: Nonce-Hinweise der read-only GET-Helfer (`flzlib_ui_admin_orderby`, `flzlib_ui_admin_order`, `flzlib_ui_admin_filter_text`) per dokumentiertem `phpcs:ignore` unterdrückt; Schreibzugriffe bleiben nonce-geschützt.

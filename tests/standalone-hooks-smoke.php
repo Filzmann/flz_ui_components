@@ -48,8 +48,8 @@ require $main;
 $hooks = $GLOBALS['flzlib_ui_test_hooks'];
 $failures = array();
 
-if ( '0.2.1-rc.4' !== FLZLIB_UI_COMPONENTS_VERSION ) {
-    $failures[] = 'FLZLIB_UI_COMPONENTS_VERSION ist nach dem Laden nicht 0.2.1-rc.4.';
+if ( '0.2.2' !== FLZLIB_UI_COMPONENTS_VERSION ) {
+    $failures[] = 'FLZLIB_UI_COMPONENTS_VERSION ist nach dem Laden nicht 0.2.2.';
 }
 if ( ! isset( $hooks['admin_menu'] ) || ! in_array( 'flzlib_ui_components_register_admin_demo_page', $hooks['admin_menu'], true ) ) {
     $failures[] = 'Standalone-Modus registriert die Demo-Admin-Seite nicht.';

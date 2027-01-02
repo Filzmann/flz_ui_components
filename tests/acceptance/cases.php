@@ -112,7 +112,7 @@ return array(
 			acc_set_user(acc_subscriber_user_id());
 			$caught = null;
 			try {
-				flzlib_ui_assert_admin_request('manage_options', 'flz-ui-components', 'acc_guard');
+				flzlib_ui_assert_admin_request('manage_options', 'acc_guard');
 			} catch (AccWpDie $e) {
 				$caught = $e;
 			}
@@ -120,7 +120,7 @@ return array(
 
 			acc_set_user(acc_admin_user_id());
 			$_SERVER['REQUEST_METHOD'] = 'GET';
-			flzlib_ui_assert_admin_request('manage_options', 'flz-ui-components', 'acc_guard');
+			flzlib_ui_assert_admin_request('manage_options', 'acc_guard');
 		},
 	),
 	array(
